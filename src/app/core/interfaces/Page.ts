@@ -1,6 +1,7 @@
 import { Product } from "src/app/features/products/interfaces/Product";
 import { Pageable } from "./Pageable";
 import { Sort } from "./Sort";
+import { Post } from "src/app/features/post/interfaces/Post";
 
 export interface Page{
     content: any,
@@ -18,6 +19,15 @@ export interface Page{
 
 export interface ProductPage{
     results: Product[],
+
+    currentPage: number;
+    pageCount: number;
+    pageSize: number;
+    rowCount: number;
+}
+
+export interface PostPage extends Page {
+    results: Post[],
 
     currentPage: number;
     pageCount: number;

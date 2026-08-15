@@ -4,6 +4,11 @@ import { AuthGuard } from './core/guards/auth.guard';
 
 const routes: Routes = [
   {
+    path: 'example',
+    loadChildren: () => import('./pages/example/example.module').then(m => m.ExampleModule),
+    canActivate: [AuthGuard], data: {expectedRol: ['admin', 'user']}
+  },
+  {
     path: 'dashboard',
     loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule),
     canActivate: [AuthGuard], data: {expectedRol: ['admin', 'user']}

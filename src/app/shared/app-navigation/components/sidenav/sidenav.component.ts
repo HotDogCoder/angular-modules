@@ -20,6 +20,12 @@ export class SidenavComponent {
       route: '/dashboard/products',
       icon: 'person'
     },
+    {
+      id: 2,
+      text: 'Example Index',
+      route: '/example/posts/index',
+      icon: 'person'
+    },
   ];
   logout() {
     console.log('logout');
