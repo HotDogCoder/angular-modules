@@ -1,0 +1,20 @@
+[
+    {
+        "id": 3,
+        "description": "Refrigeradora Indurama V2",
+        "category": "Electrodomesticos",
+        "stock": 25,
+        "sucursal": "Mega Plaza",
+        "brutoVent": 2599.0000,
+        "impuestoVent": 18.0000
+    },
+    {
+        "id": 5,
+        "description": "Refrigeradora Indurama V2",
+        "category": "Electrodomesticos",
+        "stock": 40,
+        "sucursal": "Plaza Norte",
+        "brutoVent": 2699.0000,
+        "impuestoVent": 18.0000
+    }
+]

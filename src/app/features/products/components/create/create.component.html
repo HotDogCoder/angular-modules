@@ -1,0 +1,73 @@
+
+<div class="w-full">
+    <form [formGroup]="myForm" class="flex mx-auto flex-col" [hidden]="success" (ngSubmit)="submitHandler()">
+        <mat-toolbar class="bg-blue-500 w-full">
+            <h4>Registra tu producto</h4>
+        </mat-toolbar>
+        <br>
+
+        <!--descriptionProduct-->
+        <mat-form-field appearance="outline">
+            <mat-label>descriptionProduct</mat-label>
+            <input matInput placeholder="descriptionProduct" formControlName="descriptionProduct">
+            <mat-error *ngIf="descriptionProduct.invalid && descriptionProduct.touched">
+                descriptionProduct invalida
+            </mat-error>
+        </mat-form-field>
+
+        <!--categoryId-->
+        <mat-form-field appearance="outline">
+            <mat-label>categoryId</mat-label>
+            <input matInput placeholder="categoryId" formControlName="categoryId">
+            <mat-error *ngIf="categoryId.invalid && categoryId.touched">
+                categoryId invalida
+            </mat-error>
+        </mat-form-field>
+
+        <!--stock-->
+        <mat-form-field appearance="outline">
+            <mat-label>stock</mat-label>
+            <input matInput placeholder="stock" formControlName="stock">
+            <mat-error *ngIf="stock.invalid && stock.touched">
+                stock invalida
+            </mat-error>
+        </mat-form-field>
+
+        <!--sucursalId-->
+        <mat-form-field appearance="outline">
+            <mat-label>sucursalId</mat-label>
+            <input matInput placeholder="sucursalId" formControlName="sucursalId">
+            <mat-error *ngIf="sucursalId.invalid && sucursalId.touched">
+                sucursalId invalida
+            </mat-error>
+        </mat-form-field>
+
+        <!--brutoVent-->
+        <mat-form-field appearance="outline">
+            <mat-label>brutoVent</mat-label>
+            <input matInput placeholder="brutoVent" formControlName="brutoVent">
+            <mat-error *ngIf="brutoVent.invalid && brutoVent.touched">
+                brutoVent invalida
+            </mat-error>
+        </mat-form-field>
+
+        <!--merchantId-->
+        <mat-form-field appearance="outline">
+            <mat-label>merchantId</mat-label>
+            <input matInput placeholder="merchantId" formControlName="merchantId">
+            <mat-error *ngIf="merchantId.invalid && merchantId.touched">
+                merchantId invalida
+            </mat-error>
+        </mat-form-field>
+
+        <br>
+        <button mat-raised-button type="submit" class="bg-yellow-600" [disabled]="myForm.invalid" >Sign in</button>
+    </form>
+    
+    <div class="w-full">
+        <h1 *ngIf="!isLogged || isLoginFail || !loading || success">{{this.errMsj}}</h1>
+
+    </div>
+    
+</div>
+
