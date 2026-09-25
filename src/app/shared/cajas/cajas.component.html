@@ -1,0 +1,29 @@
+<app-caja
+  nombre="Pikachu"
+  (seleccionado)="recibirSeleccion($event)">
+</app-caja>
+
+<p>{{ mensaje }}</p>
+
+<div
+  *ngFor="let caja of cajas"
+  class="caja"
+>
+  <span>
+    {{ caja.position }} - {{ caja.name }}
+  </span>
+
+  <button
+    mat-button
+    (click)="moverArriba(caja.id)"
+  >
+    ↑
+  </button>
+
+  <button
+    mat-button
+    (click)="moverAbajo(caja.id)"
+  >
+    ↓
+  </button>
+</div>

@@ -5,6 +5,7 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { WrapperComponent } from './components/wrapper/wrapper.component';
 import { AppNavigationModule } from 'src/app/shared/app-navigation/app-navigation.module';
 import { AppDisplayModule } from 'src/app/shared/app-display/app-display.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { AppDisplayModule } from 'src/app/shared/app-display/app-display.module'
     CommonModule,
     DashboardRoutingModule,
     AppDisplayModule,
-    AppNavigationModule
+    AppNavigationModule,
+    SharedModule
   ]
 })
 export class DashboardModule { }
