@@ -1,7 +1,12 @@
-<div>
-  <h2>{{ nombre }}</h2>
+<div class="caja">
 
-  <button mat-button (click)="seleccionar()">
+  <span>{{ caja.name }}</span>
+
+  <button
+    mat-button
+    (click)="seleccionar()"
+  >
     Seleccionar
   </button>
+
 </div>

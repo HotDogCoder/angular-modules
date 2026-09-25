@@ -5,6 +5,8 @@ import { map, shareReplay } from 'rxjs/operators';
 import { NavItem } from 'src/app/core/interfaces/NavItem';
 import { Router } from '@angular/router';
 import { TokenService } from 'src/app/core/services/token.service';
+import { Caja } from 'src/app/shared/cajas/services/ordenar.service';
+import { SeleccionarService } from 'src/app/shared/cajas/services/seleccionar.service';
 
 @Component({
   selector: 'app-sidenav',
@@ -52,7 +54,17 @@ export class SidenavComponent {
   constructor(
     private breakpointObserver: BreakpointObserver,
     private router: Router,
-    private tokenService: TokenService
+    private tokenService: TokenService,
+    private seleccionarService: SeleccionarService
   ) {}
+
+  cajaSeleccionada: Caja | null = null;
+
+  ngOnInit(): void {
+    this.seleccionarService.cajaSeleccionada$
+      .subscribe(caja => {
+        this.cajaSeleccionada = caja;
+      });
+  }
 
 }
