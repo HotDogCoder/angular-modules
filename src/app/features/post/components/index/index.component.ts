@@ -51,7 +51,7 @@ export class IndexComponent implements OnInit {
     
   }
 
-  displayedColumns: any[] = ['id','title','body', 'userId']
+  displayedColumns: any[] = ['id','title','body', 'userId', 'acciones']
 
   PageEvent($event) {
 

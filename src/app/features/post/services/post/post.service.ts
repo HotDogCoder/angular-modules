@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
-import { Post, PostRequest, PostResponse } from '../../interfaces/Post';
+import { Post, PostRequest } from '../../interfaces/Post';
 import { Observable } from 'rxjs/internal/Observable';
 import { Page, PostPage } from 'src/app/core/interfaces/Page';
 
@@ -53,12 +53,20 @@ export class PostService {
     return this.httpClient.get<PostPage>(url);
   }
 
-  public createPost(post: PostRequest): Observable<PostResponse> {
-    return this.httpClient.post<PostResponse>(`http://localhost:7057/api/v1/Post/create`, post);
+  public getPostById(id: number): Observable<Post> {
+    return this.httpClient.get<Post>(`http://localhost:3000/posts/${id}`);
   }
 
-  public updatePost(post: PostRequest): Observable<PostResponse> {
-    return this.httpClient.get<PostResponse>(`https//localhost:7057/api/v1/Post/`);
+  public createPost(post: Omit<PostRequest, 'id'>): Observable<Post> {
+    return this.httpClient.post<Post>(`http://localhost:3000/posts`, post);
+  }
+
+  public deletePost(id: number): Observable<Post> {
+    return this.httpClient.delete<Post>(`http://localhost:3000/posts/${id}`);
+  }
+
+  public updatePost(post: PostRequest): Observable<Post> {
+    return this.httpClient.put<Post>(`http://localhost:3000/posts/${post.id}`, post);
   }
 
 }

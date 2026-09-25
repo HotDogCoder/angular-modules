@@ -1,0 +1,42 @@
+<div class="w-full">
+    <form [formGroup]="myForm" class="flex mx-auto flex-col" (ngSubmit)="submitHandler()">
+        <mat-toolbar class="bg-blue-500 w-full">
+            <h4>Editar post {{id}}</h4>
+        </mat-toolbar>
+        <br>
+
+        <!--title-->
+        <mat-form-field appearance="outline">
+            <mat-label>Titulo</mat-label>
+            <input matInput placeholder="Titulo" formControlName="title">
+            <mat-error *ngIf="title.invalid && title.touched">
+                El titulo es obligatorio
+            </mat-error>
+        </mat-form-field>
+
+        <!--body-->
+        <mat-form-field appearance="outline">
+            <mat-label>Descripcion</mat-label>
+            <textarea matInput placeholder="Descripcion" formControlName="body" rows="4"></textarea>
+            <mat-error *ngIf="body.invalid && body.touched">
+                La descripcion es obligatoria
+            </mat-error>
+        </mat-form-field>
+
+        <!--userId-->
+        <mat-form-field appearance="outline">
+            <mat-label>User Id</mat-label>
+            <input matInput type="number" placeholder="User Id" formControlName="userId">
+            <mat-error *ngIf="userId.invalid && userId.touched">
+                El user Id es obligatorio
+            </mat-error>
+        </mat-form-field>
+
+        <p *ngIf="errMsj" class="text-red-600">{{errMsj}}</p>
+
+        <div class="flex gap-2">
+            <button mat-raised-button type="submit" color="primary" [disabled]="myForm.invalid || loading">Actualizar</button>
+            <button mat-stroked-button type="button" [routerLink]="['../../index']">Volver al listado</button>
+        </div>
+    </form>
+</div>

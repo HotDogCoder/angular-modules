@@ -6,6 +6,7 @@ import { CreateComponent } from './components/create/create.component';
 import { DeleteComponent } from './components/delete/delete.component';
 import { IndexComponent } from './components/index/index.component';
 import { WrapperComponent } from './components/wrapper/wrapper.component';
+import { UpdateComponent } from './components/update/update.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -25,7 +26,8 @@ import { MatInputModule } from '@angular/material/input';
     CreateComponent,
     DeleteComponent,
     IndexComponent,
-    WrapperComponent
+    WrapperComponent,
+    UpdateComponent
   ],
   imports: [
     CommonModule,

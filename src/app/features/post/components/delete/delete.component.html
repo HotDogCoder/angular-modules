@@ -1,1 +1,23 @@
-<p>delete works!</p>
+<div class="w-full">
+    <mat-toolbar class="bg-red-500 w-full">
+        <h4>Eliminar post</h4>
+    </mat-toolbar>
+    <br>
+
+    <div *ngIf="post">
+        <p>¿Seguro que quieres eliminar este post?</p>
+        <br>
+        <p><strong>Id:</strong> {{post.id}}</p>
+        <p><strong>Titulo:</strong> {{post.title}}</p>
+        <p><strong>Descripcion:</strong> {{post.body}}</p>
+        <p><strong>User Id:</strong> {{post.userId}}</p>
+        <br>
+    </div>
+
+    <p *ngIf="errMsj" class="text-red-600">{{errMsj}}</p>
+
+    <div class="flex gap-2">
+        <button *ngIf="post" mat-raised-button color="warn" (click)="eliminar()" [disabled]="loading">Eliminar</button>
+        <button mat-stroked-button type="button" [routerLink]="['../../index']">Volver al listado</button>
+    </div>
+</div>
